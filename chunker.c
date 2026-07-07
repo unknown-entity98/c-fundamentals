@@ -3,6 +3,21 @@
 #include<string.h>
 
 
+typedef struct{
+    char **chunk; //array of strings
+    int size; //current chunks
+    int capacity; //total slots
+} ChunkArray;
+
+
+ChunkArray *create_array(int initial_capacity){
+    ChunkArray *arr = malloc(sizeof(ChunkArray));
+    arr->capacity = initial_capacity;
+    arr->size = 0;
+    arr->chunk = malloc(initial_capacity *sizeof(char *));
+    return arr;
+}
+
 int main(){
 
     //count the sentences
